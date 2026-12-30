@@ -91,7 +91,7 @@ class AlterPartials {
       $caching = $this->configFactory->get('alter_partials.settings')
         ->get('cache');
       if ($caching) {
-        if ($cache = $this->cache > get('alter_partials:partials')) {
+        if ($cache = $this->cache->get('alter_partials:partials')) {
           $index = empty($cache->data) ? NULL : $cache->data;
         }
         else {
@@ -102,7 +102,7 @@ class AlterPartials {
       if (empty($index)) {
         // Search the filesystem for directories.
         $info = $this->moduleHandler->invokeAll('alter_partials_info');
-        $this->moduleHandler->alter('alter_partials_info', $info, $stack);
+        $this->moduleHandler->alter('alter_partials_info', $info);
         $dirs = $info['directory'] ?? [];
         $found = [];
         if (isset($dirs['module'])) {
@@ -380,11 +380,6 @@ class AlterPartials {
       $global_vars[$build['#entity_type']] = $build['#entity'];
       $global_vars['entity'] = $build['#entity'];
       $global_vars['entity_id'] = $build['#entity']->id();
-
-      // TODO Deprecate this dependency.
-      if ($this->moduleHandler->moduleExists('data_api')) {
-        $global_vars['e'] = data_api($build['#entity_type']);
-      }
     }
     if (isset($build['#view_mode'])) {
       $global_vars['view_mode'] = $build['#view_mode'];

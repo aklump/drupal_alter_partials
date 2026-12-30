@@ -32,7 +32,7 @@ function hook_alter_partials_info() {
   return [
     'directory' => [
       'module' => [
-        drupal_get_path('module', 'my_module') . '/alter_partials',
+        \Drupal::service('extension.list.module')->getPath('my_module') . '/alter_partials',
       ],
     ],
   ];
